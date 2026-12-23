@@ -307,10 +307,6 @@
           <button class="btn-primary" type="submit">Erişim Talep Et</button>
         </form>
         <div id="requestAlert" class="alert"></div>
-        <div id="manualMailBox" style="margin-top: 10px; display: none; gap: 8px; flex-wrap: wrap; align-items: center;">
-  <button id="copyRequestMailBtn" class="btn-secondary" type="button">E-postayı ve Talebi Kopyala</button>
-  <span class="result-note" style="margin: 0;">Adres: <strong>ddogank@gmail.com</strong></span>
-</div>
         <p class="result-note" style="margin-top: 14px; text-align: left;">
           Talebiniz yönetici onayından geçtikten sonra e-posta adresinize erişim kodu gönderilecektir.
         </p>
@@ -489,38 +485,10 @@
       // Formspree henüz ayarlanmamışsa mailto ile hazır taslak aç
       const subject = encodeURIComponent("Beton Kaplama Uygulaması - Erişim Talebi");
       const body = encodeURIComponent(`Ad Soyad: ${name}\nE-posta: ${email}\nKurum: ${org}\n\nUygulamaya erişim talep ediyorum.`);
-      const fullName = document.getElementById("reqName")?.value.trim() || "";
-const email = document.getElementById("reqEmail")?.value.trim() || "";
-const org = document.getElementById("reqOrg")?.value.trim() || "";
-
-const requestText = [
-  "Konu: Erişim Kodu Talebi",
-  `Ad Soyad: ${fullName}`,
-  `E-posta: ${email}`,
-  `Kurum / Üniversite / Firma: ${org}`
-].join("\n");
-
-const alertEl = document.getElementById("requestAlert");
-const manualBox = document.getElementById("manualMailBox");
-const copyBtn = document.getElementById("copyRequestMailBtn");
-
-alertEl.textContent = "E-posta adresi ve talep metni hazırlandı. Kendi Gmail/mail kutunuzdan ddogank@gmail.com adresine gönderin.";
-alertEl.className = "alert success";
-if (manualBox) manualBox.style.display = "flex";
-
-if (copyBtn) {
-  copyBtn.onclick = async () => {
-    const payload = `Alıcı: ddogank@gmail.com\n${requestText}`;
-    try {
-      await navigator.clipboard.writeText(payload);
-      alertEl.textContent = "Alıcı ve talep metni kopyalandı. Mail kutunuza yapıştırıp gönderebilirsiniz.";
+      const target = ADMIN_EMAIL || "";
+      window.location.href = `mailto:${target}?subject=${subject}&body=${body}`;
+      alertEl.textContent = "E-posta uygulamanız açıldı. Mesajı göndererek talebinizi iletebilirsiniz.";
       alertEl.className = "alert success";
-    } catch {
-      alertEl.textContent = "Otomatik kopyalanamadı. Doğrudan ddogank@gmail.com adresine yazın.";
-      alertEl.className = "alert error";
-    }
-  };
-};
     });
 
     // Hesaplama fonksiyonları
